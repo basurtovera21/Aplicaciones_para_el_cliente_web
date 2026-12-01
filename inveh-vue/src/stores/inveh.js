@@ -13,7 +13,7 @@ import { obtenerRutaCodigoQr, obtenerRutaCodigoQrGuardada } from '../utils/qr.js
 const CLAVE_BASE_DATOS = 'inveh_base_datos'
 const CLAVE_SESION_ACTIVA = 'inveh_sesion_activa'
 
-// Control de versión: al cambiar estructuras, incrementa este número para reiniciar los datos del navegador
+// Control de versión: al cambiar estructuras, se incrementa este número para reiniciar los datos del navegador
 const VERSION_ESQUEMA_ACTUAL = 12
 
 // Usuarios iniciales del sistema con roles y áreas asignadas

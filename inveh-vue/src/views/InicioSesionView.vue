@@ -116,7 +116,7 @@ function handleImportarBD(evento) {
     // Si el archivo está en blanco o contiene {}, restablece la base de datos a los valores iniciales limpios
     if (!contenido || contenido === '{}' || contenido === '[]') {
       store.reiniciarDatosCompletos()
-      alert('Base de datos restablecida correctamente con los registros iniciales.')
+      alert('La base de datos ha sido restablecida correctamente con los registros iniciales.')
       return
     }
 
@@ -124,10 +124,10 @@ function handleImportarBD(evento) {
       const datosParseados = JSON.parse(contenido)
       if (datosParseados && typeof datosParseados === 'object') {
         store.importarBaseDatos(datosParseados)
-        alert('Información importada correctamente.')
+        alert('La información ha sido importada correctamente.')
       }
     } catch (error) {
-      alert('El documento no tiene un formato válido')
+      alert('El documento no tiene un formato válido.')
     }
   }
   lector.readAsText(archivo)
