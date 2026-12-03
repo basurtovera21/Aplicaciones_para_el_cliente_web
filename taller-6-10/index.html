@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Directorio de Perfiles</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="contenedor">
+    <header class="cabecera">
+      <h1>Directorio de Perfiles</h1>
+      <p>Crea tu tarjeta de presentación o explora los perfiles de la comunidad</p>
+    </header>
+
+    <section class="panel-formulario">
+      <h2>Agregar tarjeta</h2>
+      <form id="perfil-form">
+        <div class="grid-inputs">
+          <input type="text" id="nombre" placeholder="Nombre completo" required />
+          <input type="text" id="rol" placeholder="Profesión o rol (ej. Desarrollador Web)" required />
+          <input type="number" id="edad" placeholder="Edad" min="15" max="99" required />
+          <input type="text" id="hobbies" placeholder="Hobbies (ej. Gaming, Música, Fútbol)" required />
+        </div>
+        <button type="submit" class="btn-primario">Guardar y publicar tarjeta</button>
+      </form>
+    </section>
+
+    <section class="panel-tarjetas">
+      <div class="barra-lista">
+        <h2>Tarjetas publicadas (<span id="total-perfiles">0</span>)</h2>
+        <button type="button" id="btn-restaurar" class="btn-secundario">Restaurar ejemplos</button>
+      </div>
+      <div id="lista-perfiles" class="grid-tarjetas"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
