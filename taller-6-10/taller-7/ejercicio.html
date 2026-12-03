@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <!-- Etiqueta esencial para que el navegador respete el ancho real del dispositivo móvil -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ejercicio Equipo 7</title>
+  <style>
+    /* Reseteo de márgenes y modelo de caja uniforme */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Centrado general del panel principal en pantalla completa */
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #f5f5f7;
+      color: #1d1d1f;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+    }
+
+    /* Contenedor elevado que agrupa cabecera, estado y listado */
+    .panel {
+      width: 100%;
+      max-width: 680px;
+      background: #ffffff;
+      border: 1px solid #e5e5ea;
+      border-radius: 18px;
+      padding: 32px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    }
+
+    .encabezado {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    h2 {
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    /* Botón de acción con transición suave */
+    button {
+      background-color: #0071e3;
+      color: #ffffff;
+      border: none;
+      border-radius: 980px;
+      padding: 10px 20px;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+    }
+
+    button:hover {
+      background-color: #0077ed;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    /* Indicador textual del progreso de la petición asíncrona */
+    #estado {
+      font-size: 14px;
+      font-weight: 500;
+      color: #6e6e73;
+      min-height: 20px;
+      margin-bottom: 12px;
+    }
+
+    /* Distribución horizontal flexible para las tarjetas de usuario */
+    .contenedor {
+      display: flex;
+      gap: 16px;
+      padding-top: 8px;
+    }
+
+    /* Tarjeta individual con proporción equitativa (flex: 1) */
+    .tarjeta {
+      flex: 1;
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 14px;
+      padding: 22px 16px;
+      text-align: center;
+      font-size: 17px;
+      font-weight: 600;
+      color: #1d1d1f;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .tarjeta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+    }
+
+    /* Insignia circular con la inicial del usuario */
+    .avatar {
+      width: 44px;
+      height: 44px;
+      margin: 0 auto 10px;
+      border-radius: 50%;
+      background-color: #e8f2ff;
+      color: #0071e3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    /* RESPONSIVA: en pantallas pequeñas, una tarjeta debajo de otra */
+    @media (max-width: 600px) {
+      .encabezado {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+      }
+
+      .contenedor {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="panel">
+    <div class="encabezado">
+      <h2>Usuarios</h2>
+      <button id="btn">Cargar usuarios</button>
+    </div>
+
+    <!-- Contenedor de retroalimentación durante la espera -->
+    <p id="estado"></p>
+    <!-- Contenedor destino donde se inyectan dinámicamente las tarjetas -->
+    <div class="contenedor" id="lista"></div>
+  </main>
+
+  <script>
+    /* ASÍNCRONA: simula una petición que tarda 2 segundos mediante una Promesa */
+    function obtenerUsuarios() {
+      return new Promise(function (resolve) {
+        setTimeout(function () {
+          resolve(["Ana", "Luis", "María", "Carlos"]);
+        }, 4000);
+      });
+    }
+
+    /* Función asíncrona que coordina la interfaz antes y después de recibir datos */
+    async function cargar() {
+      var estado = document.getElementById("estado");
+      estado.textContent = "Cargando...";
+
+      var usuarios = await obtenerUsuarios(); /* espera sin bloquear el hilo principal */
+      estado.textContent = "¡Listo!";
+
+      var html = "";
+      for (var i = 0; i < usuarios.length; i++) {
+        html +=
+          '<div class="tarjeta">' +
+            '<div class="avatar">' + usuarios[i].charAt(0) + '</div>' +
+            usuarios[i] +
+          '</div>';
+      }
+      document.getElementById("lista").innerHTML = html;
+    }
+
+    /* Vinculación del evento clic del botón con la función asíncrona */
+    document.getElementById("btn").addEventListener("click", cargar);
+  </script>
+</body>
+</html>
